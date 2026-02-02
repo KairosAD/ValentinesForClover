@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Clover 💜</title>
+<link rel="stylesheet" href="./style.css">
+<!-- HANDWRITING FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+<div class="center">
+  <div id="flower">🌸</div>
+</div>
+
+<div id="bee-container">
+  <div id="bee">🐝💌</div>
+</div>
+
+<div class="center">
+  <div id="letter">
+    <h2>Dear Cloverr 💜</h2>
+
+    <p>
+    One of my favorite things about you is your kakulitan like how you find joy in the smallest, most random moments, like when we’re in SM and you suddenly point at something simple, something random and ordinary, yet your eyes light up as if it’s the most interesting thing in the world. In those moments, I see how pure your heart is, how you notice beauty where others don’t even think to look.
+    </p>
+
+    <p>
+    How You’re kind without trying to be, gentle without expecting praise, and you give warmth so naturally that you dont even realize yourself how much joy and warmth you give to those around you , maybe its just me but your gentle smile has always gotten the best of me , enough for me to feel motivated for the rest of the day , enough for me to endure sleepless night , Clover talo mo pa ata kape eh, you care deeply, even when it costs you, and you love in a way that feels honest and safe.
+    </p>
+
+    <p>
+   You’ve always been there for me in ways you probably never noticed , sinasabi mo sakin lagi wala kanaman ginagawa pero maybe thats just because everything that you do is so natural and pure, your presence, your patience, and your simple kindness. When everything felt heavy, you made it lighter just by being you. And that’s something I’ll carry with me, no matter where life takes us.
+    </p>
+
+    <p>
+      So this coming Valentine’s Day, I just want you to know that my heart remembers you, chooses you, and holds space for you. "I wanna be with you even when we're already ghost , cause you we're always there when I needed you most"
+  
+    </p>
+
+    <p><b>
+    Irish Nicole Cancela Corporal,<br>
+    my cloverrr… will you be my Valentine?
+    </b></p>
+
+    <div class="buttons">
+      <button id="yes">YES 💜</button>
+      <button id="no">NO</button>
+    </div>
+  </div>
+</div>
+
+<audio id="music" src="Valentine.mp3"></audio>
+
+<script>
+const flower = document.getElementById("flower");
+const beeContainer = document.getElementById("bee-container");
+const bee = document.getElementById("bee");
+const letter = document.getElementById("letter");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const music = document.getElementById("music");
+
+/* FLOWER CLICK */
+flower.onclick = () => {
+  flower.style.display = "none";
+  beeContainer.style.display = "block";
+  bee.classList.add("fly-in");
+
+  setTimeout(() => {
+    bee.classList.remove("fly-in");
+    letter.style.display = "block";
+  }, 3000);
+
+  hearts();
+};
+
+/* HEARTS */
+function hearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "💜";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.bottom = "0px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 3000);
+  }, 350);
+}
+
+/* NO BUTTON ESCAPES */
+noBtn.onmouseover = () => {
+  noBtn.style.left = Math.random() * 200 - 100 + "px";
+  noBtn.style.top = Math.random() * 200 - 100 + "px";
+};
+
+/* YES = HAPPY ENDING */
+yesBtn.onclick = () => {
+  letter.style.display = "none";
+  bee.innerText = "🐝✨";
+  bee.classList.add("dance");
+  music.play();
+};
+</script>
+
+</body>
+</html>
